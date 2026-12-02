@@ -1,4 +1,3 @@
-
 from django.urls import path
 from . import views
 
@@ -18,10 +17,10 @@ urlpatterns = [
     path('productos/editar/<int:pk>/', views.editar_producto, name='editar_producto'),
     path('productos/eliminar/<int:pk>/', views.eliminar_producto, name='eliminar_producto'),
 
-
-    # ... tus otras rutas ...
+    # Clientes
     path('clientes/', views.lista_clientes, name='lista_clientes'),
-    path('clientes/nuevo/', views.crear_cliente, name='crear_cliente'),
-    path('clientes/editar/<int:id>/', views.editar_cliente, name='editar_cliente'),
-    path('clientes/eliminar/<int:id>/', views.eliminar_cliente, name='eliminar_cliente'),
+    path('clientes/crear/', views.crear_cliente, name='crear_cliente'),
+    path('clientes/editar/<int:pk>/', views.editar_cliente, name='editar_cliente'),
+    path('clientes/eliminar/<int:pk>/', views.eliminar_cliente, name='eliminar_cliente'),
+    path('dashboard/', views.dashboard, name='dashboard'),
 ]
