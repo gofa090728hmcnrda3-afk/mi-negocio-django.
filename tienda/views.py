@@ -94,7 +94,7 @@ def eliminar_producto(request, pk):
     return render(request, 'tienda/productos/eliminar.html', {'producto': producto})
 
 # ---------- CLIENTES (CRUD) ----------
-@login_required
+
 def lista_clientes(request):
     clientes = Cliente.objects.all()
     return render(request, 'tienda/clientes/lista.html', {'clientes': clientes})
