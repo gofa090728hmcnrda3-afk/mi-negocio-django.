@@ -1,28 +1,49 @@
 {% extends 'base.html' %}
-{% block title %}Clientes{% endblock %}
+
+{% block title %}Clientes - Mi Negocio{% endblock %}
+
 {% block content %}
 <div class="card">
-    <h2>Lista de Clientes</h2>
-    <a href="{% url 'crear_cliente' %}" class="btn btn-success">+ Nuevo Cliente</a>
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+        <h2>Gestión de Clientes</h2>
+        <a href="{% url 'crear_cliente' %}" class="btn btn-success">+ Nuevo Cliente</a>
+    </div>
+
+    <!-- Barra de búsqueda -->
+    <form method="get" style="margin-top: 15px; display: flex; gap: 10px;">
+        <input type="text" name="q" class="form-control" placeholder="Buscar por nombre, correo o teléfono..." value="{{ request.GET.q }}" style="margin-bottom: 0;">
+        <button type="submit" class="btn btn-primary">Buscar</button>
+    </form>
+
+    <!-- Tabla de resultados -->
     <table>
         <thead>
-            <tr><th>ID</th><th>Nombre</th><th>Email</th><th>Teléfono</th><th>Dirección</th><th>Acciones</th></tr>
+            <tr>
+                <th>Nombre</th>
+                <th>Teléfono</th>
+                <th>Correo Electrónico</th>
+                <th>Dirección</th>
+                <th>Acciones</th>
+            </tr>
         </thead>
         <tbody>
             {% for cliente in clientes %}
             <tr>
-                <td>{{ cliente.id }}</td>
                 <td>{{ cliente.nombre }}</td>
-                <td>{{ cliente.email }}</td>
-                <td>{{ cliente.telefono }}</td>
-                <td>{{ cliente.direccion }}</td>
+                <td>{{ cliente.telefono|default:"—" }}</td>
+                <td>{{ cliente.email|default:"—" }}</td>
+                <td>{{ cliente.direccion|default:"—" }}</td>
                 <td>
-                    <a href="{% url 'editar_cliente' cliente.pk %}" class="btn btn-warning">Editar</a>
-                    <a href="{% url 'eliminar_cliente' cliente.pk %}" class="btn btn-danger">Eliminar</a>
+                    <a href="{% url 'editar_cliente' cliente.id %}" class="btn btn-warning">Editar</a>
+                    <a href="{% url 'eliminar_cliente' cliente.id %}" class="btn btn-danger">Eliminar</a>
                 </td>
             </tr>
             {% empty %}
-            <tr><td colspan="6">No hay clientes registrados.</td></tr>
+            <tr>
+                <td colspan="5" style="text-align: center; color: #64748b; padding: 20px;">
+                    No hay clientes registrados todavía.
+                </td>
+            </tr>
             {% endfor %}
         </tbody>
     </table>
