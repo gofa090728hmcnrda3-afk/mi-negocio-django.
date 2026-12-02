@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}Mi Negocio{% endblock %}</title>
-    <!-- Carga tu archivo CSS externo si lo necesitas -->
+    <!-- Carga tu archivo CSS externo -->
     <link rel="stylesheet" href="{% static 'css/styles.css' %}">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -108,5 +108,7 @@
     <footer class="site-footer">
         <p>Proyecto Integrador - Software que Crece con tu Negocio &copy; {% now "Y" %}</p>
     </footer>
+
+    {% block extra_js %}{% endblock %}
 </body>
 </html>
