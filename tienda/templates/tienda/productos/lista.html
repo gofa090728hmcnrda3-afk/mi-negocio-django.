@@ -7,7 +7,7 @@
     <div class="page-header no-print">
         <h1>Productos</h1>
         <div class="actions">
-            <a href="{% url 'producto_create' %}" class="btn btn-primary">+ Nuevo</a>
+            <a href="{% url 'crear_producto' %}" class="btn btn-primary">+ Nuevo</a>
             <button type="button" class="btn btn-secondary" onclick="window.print()">
                 🖨 Imprimir
             </button>
@@ -21,7 +21,33 @@
     </div>
 
     <table class="tabla-imprimible">
-        <!-- ... tu tabla ... -->
+        <thead>
+            <tr>
+                <th>Nombre</th>
+                <th>Categoría</th>
+                <th>Precio</th>
+                <th>Stock</th>
+                <th class="no-print">Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for producto in productos %}
+            <tr>
+                <td>{{ producto.nombre }}</td>
+                <td>{{ producto.categoria }}</td>
+                <td>${{ producto.precio }}</td>
+                <td>{{ producto.stock }}</td>
+                <td class="no-print">
+                    <a href="{% url 'editar_producto' producto.pk %}" class="btn btn-warning">Editar</a>
+                    <a href="{% url 'eliminar_producto' producto.pk %}" class="btn btn-danger">Eliminar</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5">No hay productos registrados.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
     </table>
 </div>
 {% endblock %}
