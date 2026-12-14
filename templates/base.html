@@ -31,6 +31,13 @@
             box-shadow: 0 2px 6px rgba(0,0,0,0.1); margin-bottom: 20px;
         }
 
+        /* Encabezado de página interno */
+        .page-header {
+            display: flex; justify-content: space-between; align-items: center;
+            flex-wrap: wrap; gap: 10px; margin-bottom: 20px;
+        }
+        .page-header .actions { display: flex; align-items: center; gap: 8px; }
+
         /* Botones */
         .btn {
             display: inline-block; padding: 10px 16px; border-radius: 6px;
@@ -68,11 +75,23 @@
 
         /* Footer */
         footer.site-footer { text-align: center; padding: 20px; color: #64748b; font-size: 13px; margin-top: auto; }
+
+        /* Elementos visibles solo al imprimir */
+        .print-only { display: none; }
+
+        /* Reglas de impresión */
+        @media print {
+            .no-print { display: none !important; }
+            .print-only { display: block !important; margin-bottom: 15px; }
+            body { background: #fff; }
+            main.container { margin: 0; max-width: 100%; padding: 0; }
+            .card { box-shadow: none; padding: 0; margin: 0; }
+        }
     </style>
     {% block extra_css %}{% endblock %}
 </head>
 <body>
-    <header class="site-header">
+    <header class="site-header no-print">
         <h1><a href="{% url 'inicio' %}" class="logo">🛒 Mi Negocio</a></h1>
         <nav>
             <a href="{% url 'inicio' %}">Inicio</a>
@@ -95,7 +114,7 @@
 
     <main class="container">
         {% if messages %}
-            <ul class="messages">
+            <ul class="messages no-print">
                 {% for message in messages %}
                     <li class="message {{ message.tags }}">{{ message }}</li>
                 {% endfor %}
@@ -105,8 +124,8 @@
         {% block content %}{% endblock %}
     </main>
 
-    <footer class="site-footer">
-        <p>Proyecto Integrador - Software que Crece con tu Negocio &copy; {% now "Y" %}</p>
+    <footer class="site-footer no-print">
+        <p>© {% now "Y" %} — Proyecto Integrador - Software que Crece con tu Negocio</p>
     </footer>
 
     {% block extra_js %}{% endblock %}
